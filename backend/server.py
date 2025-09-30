@@ -141,6 +141,11 @@ def parse_from_mongo(item):
                 item[key] = parse_from_mongo(value)
     return item
 
+# Basic Routes
+@api_router.get("/")
+async def root():
+    return {"message": "UrbanWatch API is running", "status": "healthy"}
+
 # Authentication Routes
 @api_router.post("/auth/request-otp")
 async def request_otp(request: OTPRequest):
